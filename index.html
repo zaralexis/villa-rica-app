@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Villa Rica · Gestión comercial</title>
+<meta name="claude:search" content="Herramienta comercial móvil de Villa Rica para vender lotes: elige un proyecto, arma una proforma al contado o a crédito con la cuota mensual en vivo, o una constancia de reserva por lote, y genera el PDF para descargarlo o enviarlo por WhatsApp. Estilo oscuro de widgets redondeados con acentos neón. También: cotizador inmobiliario, simulador de cuotas, generador de proformas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' fill='%2330d158' text-anchor='middle'%3EVR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--c1:#1c1c1e;--c2:#2c2c2e;--c3:#3a3a3c;--ink:#f5f5f7;--mut:#98989f;--ok:#30d158;--bad:#ff453a;--acc:#30d158;--r:26px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+svg{flex:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(130px + env(safe-area-inset-bottom))}
+.load{color:var(--mut);padding-top:40vh;text-align:center}
+.top{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+.ib{width:46px;height:46px;border-radius:16px;background:var(--c1);display:grid;place-items:center;color:var(--ink)}
+.ib:active{background:var(--c2)}
+.top h1{font-size:22px;font-weight:800;margin:0;line-height:1.1}
+.top p{margin:2px 0 0;font-size:13px;color:var(--acc);font-weight:600}
+.ver{margin-left:auto;font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--c3);border-radius:99px;padding:3px 9px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.w{background:var(--c1);border-radius:var(--r);padding:18px;position:relative;overflow:hidden;text-align:left;color:var(--ink);display:block;width:100%}
+.w2{grid-column:span 2}.full{grid-column:1/-1}
+button.w:active{transform:scale(.985)}
+.lbl{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.big{font-size:34px;font-weight:800;line-height:1.05;margin-top:6px;letter-spacing:-.02em}
+.big small{font-size:15px;color:var(--mut);font-weight:600;letter-spacing:0}
+.dim{color:var(--mut);font-size:14px}
+.acc{color:var(--acc)}
+.dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.row{display:flex;align-items:center;gap:14px}
+.grow{flex:1}
+.ttl{font-size:19px;font-weight:800;line-height:1.15}
+.pbar{height:10px;border-radius:99px;background:var(--c3);overflow:hidden;margin-top:14px}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+</style>
+
+<style>
+.hero{padding:28px 4px 22px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--c1);color:var(--mut);font-size:12px;font-weight:600;border-radius:99px;padding:6px 12px}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.hero h1{font-size:clamp(40px,11vw,64px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:16px 0 6px}
+.hero p{margin:0;color:var(--mut);font-size:17px}
+.pj{--acc:var(--pc)}
+.hist{display:grid;gap:8px;margin-top:12px}
+.hi{display:flex;align-items:center;gap:12px;width:100%;background:var(--c2);border-radius:18px;padding:10px 12px;text-align:left;min-height:60px}
+.hi .dot{width:40px;height:40px}
+.hi b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi span{font-size:13px;color:var(--mut)}
+.hi em{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}
+.lnk{color:var(--mut);font-size:13px;font-weight:600;padding:6px 0}
+.prices{display:grid;gap:8px;margin-top:12px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;background:var(--c2);border-radius:16px;padding:12px 14px}
+.pr b{font-size:15px}.pr strong{font-size:17px;text-align:right}.pr span{font-size:12.5px;color:var(--mut);grid-column:1/-1}
+@media(min-width:760px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style>
+.form{display:grid;gap:12px}
+@media(min-width:760px){.form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.w h2{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;margin:0 0 14px}
+.w h2 .dot{width:36px;height:36px}
+.w h2 .add{margin-left:auto}
+.f{margin-top:12px}.f:first-of-type{margin-top:0}
+.f label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.f label i{font-style:normal;font-weight:500;opacity:.8}
+.in{width:100%;height:52px;border-radius:16px;background:var(--c2);border:2px solid transparent;padding:0 14px;font-size:16px;color:var(--ink);outline:none;transition:border-color .15s}
+.in::placeholder{color:#636366}
+.in:focus{border-color:var(--acc)}
+.in.err{border-color:var(--bad)}
+.in.c{text-align:center}.in.up{text-transform:uppercase}
+.em{color:var(--bad);font-size:12.5px;font-weight:600;margin-top:5px}
+.g2,.g3{display:grid;gap:10px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g3 .f,.g2 .f{margin-top:0}
+@media(min-width:500px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--c2);border-radius:16px;padding:4px;gap:4px}
+.seg button{height:44px;border-radius:12px;font-weight:700;font-size:15px;color:var(--mut)}
+.seg button.on{background:var(--acc);color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{height:36px;padding:0 15px;border-radius:99px;background:var(--c2);font-size:14px;font-weight:700}
+.chip.on{background:var(--acc);color:#000}
+input[type=range]{width:100%;accent-color:var(--acc);margin:14px 0 0;height:30px}
+.add{height:38px;padding:0 14px;border-radius:99px;background:var(--c2);color:var(--acc);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.lt{background:var(--c2);border-radius:20px;padding:12px;margin-top:10px}
+.lt .in{background:var(--c1)}
+.lt-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px;font-weight:800;color:var(--acc)}
+.del{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--bad)}
+.note{display:flex;gap:8px;font-size:13px;color:var(--mut);margin-top:12px}
+</style>
+
+<style>
+.gauge{position:relative;width:min(230px,70vw);margin:6px auto 0}
+.gauge svg{display:block;width:100%;height:auto}
+.g-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:6px}
+.g-v{font-size:28px;font-weight:800;color:var(--acc);letter-spacing:-.02em}
+.g-l{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.g-sub{text-align:center;font-weight:700;font-size:14px;margin-top:-10px}
+.sbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--c3);margin-top:16px;gap:3px}
+.sbar i{display:block;height:100%;border-radius:99px;transition:width .3s}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--mut)}
+.leg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--acc));margin-right:6px}
+.rows{margin:12px 0 0}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--c2);font-size:14.5px}
+.rows dt{color:var(--mut)}.rows dd{margin:0;font-weight:700;text-align:right}
+.tot .big{font-size:44px;color:var(--acc)}
+</style>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000 40%)}
+.bar-in{max-width:1040px;margin:0 auto;background:var(--c1);border-radius:26px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 40px #000c;border:1px solid var(--c2)}
+.bar-in .lbl{font-size:11px}
+.bar-v{font-size:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta{height:54px;padding:0 20px;border-radius:19px;background:var(--acc);color:#000;font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.cta:active{filter:brightness(.9)}
+.dbar{max-width:560px;margin:0 auto;background:var(--c1);border:1px solid var(--c2);border-radius:26px;padding:8px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:6px;box-shadow:0 10px 40px #000c}
+.db{height:60px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:var(--ink);background:var(--c2)}
+.db.wa{background:var(--ok);color:#000;font-size:14px}
+.db:disabled{opacity:.5}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;border-radius:99px;padding:6px 12px;background:var(--c1);color:var(--mut);margin-bottom:12px}
+.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}
+.st i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.wait i{animation:pul 1s infinite alternate}
+@keyframes pul{to{opacity:.2}}
+.viewer{overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 20px 60px #000}
+.scaler{width:794px;transform-origin:top left}
+#ov{position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--c1);width:100%;max-width:520px;border-radius:30px 30px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:4px 4px 2px;font-size:19px}
+.sheet p{margin:0 4px 6px;color:var(--mut);font-size:14px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 14px;border-radius:20px;background:var(--c2);margin-top:10px;text-align:left;color:var(--ink);text-decoration:none;font-weight:700}
+.opt div span{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.opt .dot{width:40px;height:40px}
+.opt.g .dot{background:#30d15826;color:var(--ok)}
+#toast{position:fixed;left:0;right:0;top:calc(12px + env(safe-area-inset-top));z-index:60;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+#toast div{max-width:420px;width:100%;border-radius:18px;padding:13px 16px;font-size:14px;font-weight:700;background:var(--ok);color:#000;box-shadow:0 10px 30px #000a}
+#toast div.bad{background:var(--bad);color:#fff}
+</style>
+
+<style>
+.doc{--d:#e8730c;width:794px;min-height:1120px;padding:46px 50px;background:#fff;color:#1e293b;font-family:Inter,Arial,sans-serif;display:flex;flex-direction:column;font-size:13px;line-height:1.45}
+.doc *{box-sizing:border-box}
+.d-head{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:20px;margin-bottom:24px;border-bottom:4px solid var(--d)}
+.d-brand{display:flex;gap:14px;align-items:flex-start}
+.d-logo{width:58px;height:58px;border-radius:14px;background:var(--d);color:#fff;font-weight:900;font-size:23px;display:flex;align-items:center;justify-content:center}
+.d-k{font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.14em}
+.d-name{font-size:30px;font-weight:900;color:var(--d);line-height:1;margin-top:4px;letter-spacing:-.02em}
+.d-proj{font-size:14px;font-weight:700;color:#334155;text-transform:uppercase;margin-top:5px}
+.d-ruc{font-size:10px;color:#64748b;margin-top:3px}
+.d-box{text-align:right}
+.d-box>div:first-child{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 18px}
+.d-code{font-size:20px;font-weight:900;color:#0f172a;line-height:1.2}
+.d-date{font-size:12px;color:#64748b;font-weight:600;margin-top:8px}
+.d-panel{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;margin-bottom:22px}
+.d-h{font-size:13px;font-weight:800;color:var(--d);margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #e2e8f0;text-transform:uppercase;letter-spacing:.04em}
+.d-g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.d-g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.d-g2 .d-panel{margin:0}
+.d-l{font-size:9.5px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.06em}
+.d-v{font-size:15px;font-weight:700;color:#0f172a}
+.d-wt{border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:22px}
+.d-t{width:100%;border-collapse:collapse;font-size:13px}
+.d-t th{background:#f1f5f9;color:#475569;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;text-align:left}
+.d-t.dk th{background:#0f172a;color:#fff}
+.d-t td{padding:11px 12px;border-top:1px solid #eef2f7}
+.d-t .r{text-align:right}.d-t .c{text-align:center}
+.d-t .tt td{background:#f8fafc;font-weight:800;color:#0f172a}
+.d-t .neg td{color:#dc2626}
+.d-son{padding:8px 12px;font-size:11px;color:#64748b;border-top:1px solid #e2e8f0}
+.d-plan{background:var(--d);color:#fff;border-radius:12px;padding:22px 26px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.d-plan .d-l{color:#ffffffcc}
+.d-plan .p{font-size:18px;font-weight:700}
+.d-plan .q{font-size:38px;font-weight:900;line-height:1}
+.d-cash{background:#059669;color:#fff;border-radius:12px;padding:26px;text-align:center;margin-bottom:22px}
+.d-cash b{display:block;font-size:22px;font-weight:900}
+.d-cl{border:1px solid #cbd5e1;border-radius:12px;padding:18px 20px;margin-bottom:22px;background:#f8fafc}
+.d-cl p{font-size:11.3px;line-height:1.6;text-align:justify;color:#334155;margin:0 0 10px}
+.d-cl p:last-child{margin:0}
+.d-foot{margin-top:auto;padding-top:18px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:20px;font-size:11px;color:#64748b}
+.d-foot ul{margin:4px 0 0;padding-left:16px}
+.d-sig{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;padding-top:56px;text-align:center;font-size:11px;color:#64748b}
+.d-sig div::before{content:"";display:block;border-top:1px solid #94a3b8;width:75%;margin:0 auto 8px}
+.d-sig b{display:block;color:#334155;text-transform:uppercase}
+</style>
+
+<div id="app"><div class="wrap"><p class="load">Cargando Villa Rica…</p></div></div>
+<div id="layer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async></script>
+<script>
+{
+/* ================= CONFIGURACIÓN ================= */
+const VERSION = 'v2.1';
+const EMPRESA = { razonSocial: 'EMPRESA CONSTRUCTORA VILLA RICA S.A.C.', ruc: '20100591198', direccion: 'Jr. Camaná 780, Lima Centro' };
+const RESERVA_LOTE = 100;      // S/ por lote
+const VIGENCIA_RESERVA = 15;   // días
+const VALIDEZ_PROFORMA = 7;    // días
+const HIST_KEY = 'vr-historial-v2';
+
+// Datos maestros (sin cambios respecto a v2.0)
+const DATA = {
+  salinas: { nombre: 'Programa Salinas',
+    interior: { contado: 555, credito: { conInicial: { precio: 678.33333333, minInicial: 4000, maxCuotas: 200 }, sinInicial: { precio: 655, minInicial: 0, maxCuotas: 120 } } },
+    esquina:  { contado: 685, credito: { conInicial: { precio: 823.33333, minInicial: 6000, maxCuotas: 150 }, sinInicial: { precio: 800, minInicial: 0, maxCuotas: 120 } } } },
+  romero: { nombre: 'Programa Romero',
+    interior: { contado: 505, credito: { conInicial: { precio: 650.222222, minInicial: 3500, maxCuotas: 180 }, sinInicial: { precio: 652.4444444, minInicial: 0, maxCuotas: 160 } } },
+    esquina:  { contado: 570, credito: { conInicial: { precio: 775.22222, minInicial: 6000, maxCuotas: 150 }, sinInicial: { precio: 770, minInicial: 0, maxCuotas: 150 } } } },
+};
+const PROY = {
+  salinas: { ui: '#ff9f0a', doc: '#e8730c', letra: 'S', sector: 'Sector Salinas' },
+  romero:  { ui: '#3ad6e6', doc: '#0b8fb3', letra: 'R', sector: 'Sector Romero' },
+};
+const COT0 = () => ({ ubicacion: 'interior', modalidad: 'credito', tipoCredito: 'con-inicial', cliente: '', celular: '', manzana: '', lote: '', area: '', inicial: '', cuotas: 60 });
+const RES0 = () => ({ nombre: '', apellido: '', dni: '', telefono: '', lotes: [{ manzana: '', lote: '', area: '' }] });
+
+/* ================= ESTADO ================= */
+let S = { screen: 'home', proyecto: null, cot: COT0(), res: RES0(), err: {}, doc: null };
+const pdf = { blob: null, name: '', p: null, tok: 0 };
+let lastScreen = null, fitRO = null;
+const app = document.getElementById('app'), layer = document.getElementById('layer');
+const q = (s) => document.querySelector(s);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+// Descargas dentro de Claude (si se abre allí); en GitHub Pages no existe y se usa descarga normal
+let DL = null;
+const dlNS = window.claude?.use ? Promise.resolve(window.claude.use('downloads')).catch(() => null) : Promise.resolve(null);
+dlNS.then((d) => { DL = d; });
+
+/* ================= UTILIDADES ================= */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (v) => parseFloat(String(v ?? '').replace(',', '.')) || 0;
+const fmt = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt0 = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const fechaPE = (d) => d.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const masDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const claveTipo = (t) => (t === 'con-inicial' ? 'conInicial' : 'sinInicial');
+const textoPlazo = (n) => {
+  const a = Math.floor(n / 12), m = n % 12;
+  const ta = a > 0 ? `${a} año${a !== 1 ? 's' : ''}` : '', tm = m > 0 ? `${m} mes${m !== 1 ? 'es' : ''}` : '';
+  return `${n} letras (${ta}${ta && tm ? ' y ' : ''}${tm})`;
+};
+const UNI = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
+const DEC = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
+const CEN = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+const menorMil = (n) => {
+  if (n === 0) return ''; if (n === 100) return 'cien';
+  const c = Math.floor(n / 100), r = n % 100; let s = CEN[c];
+  if (r) s += (s ? ' ' : '') + (r < 30 ? UNI[r] : DEC[Math.floor(r / 10)] + (r % 10 ? ` y ${UNI[r % 10]}` : ''));
+  return s;
+};
+const numeroALetras = (n) => {
+  if (n === 0) return 'cero';
+  const mi = Math.floor(n / 1000), re = n % 1000; let s = '';
+  if (mi) s = mi === 1 ? 'mil' : `${menorMil(mi).replace(/veintiuno$/, 'veintiún').replace(/uno$/, 'un')} mil`;
+  if (re) s += (s ? ' ' : '') + menorMil(re);
+  return s;
+};
+const montoEnLetras = (m) => {
+  const e = Math.floor(m), c = Math.round((m - e) * 100).toString().padStart(2, '0'), l = numeroALetras(e);
+  return `${l.charAt(0).toUpperCase()}${l.slice(1)} y ${c}/100 Soles`;
+};
+const textoLotes = (lotes) => {
+  const it = lotes.map((l) => `Mz. ${l.manzana.trim().toUpperCase()} – Lote N° ${l.lote.trim()}`);
+  return it.length <= 1 ? it[0] || '' : `${it.slice(0, -1).join(', ')} y ${it[it.length - 1]}`;
+};
+const capitalizar = (s) => String(s || '').trim().toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+const slug = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+const waNumero = (tel) => { let d = String(tel || '').replace(/\D/g, ''); if (d.length === 9) d = '51' + d; return d.length >= 11 ? d : ''; };
+const getPath = (o, k) => k.split('.').reduce((a, p) => (a == null ? a : a[p]), o);
+const setPath = (o, k, v) => { const p = k.split('.'), last = p.pop(); p.reduce((a, x) => a[x], o)[last] = v; };
+const errKey = (k) => { const p = k.split('.'); return p[1] === 'lotes' ? p[3] + p[2] : p[1]; };
+
+/* Cálculo (misma fórmula que v2.0) */
+const calcular = (pk, f) => {
+  const d = DATA[pk][f.ubicacion], area = num(f.area);
+  if (f.modalidad === 'contado') return { precioM2: d.contado, precioTotal: area * d.contado, inicial: 0, saldoAFinanciar: 0, valorCuota: 0, tiempoTexto: 'Pago inmediato' };
+  const reg = d.credito[claveTipo(f.tipoCredito)], precioTotal = area * reg.precio;
+  const inicial = f.tipoCredito === 'con-inicial' ? num(f.inicial) : 0, saldo = precioTotal - inicial, n = parseInt(f.cuotas, 10);
+  return { precioM2: reg.precio, precioTotal, inicial, saldoAFinanciar: saldo, valorCuota: n > 0 ? Math.ceil(saldo / n) : 0, tiempoTexto: n > 0 ? textoPlazo(n) : '' };
+};
+const limites = () => (!S.proyecto || S.cot.modalidad !== 'credito') ? null : DATA[S.proyecto][S.cot.ubicacion].credito[claveTipo(S.cot.tipoCredito)];
+
+/* Historial (solo en este teléfono) */
+const leerHist = () => { try { return JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch { return []; } };
+const guardarHist = (h) => { try { localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 12))); } catch {} };
+const agregarHist = (doc) => guardarHist([doc, ...leerHist().filter((x) => x.codigo !== doc.codigo)]);
+
+/* ================= ÍCONOS ================= */
+const P = {
+  back: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  calc: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  dl: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  plus: '<path d="M5 12h14M12 5v14"/>',
+  trash: '<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  chev: '<path d="m9 18 6-6-6-6"/>',
+  bld: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  msg: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  share: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4M12 2v13"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  usd: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>',
+};
+const ic = (n, s = 20) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+
+/* ================= PIEZAS DE UI ================= */
+const TOP = (act, t, sub) => `<div class="top"><button class="ib" data-act="${act}" aria-label="Volver">${ic('back', 22)}</button><div><h1>${esc(t)}</h1><p>${esc(sub)}</p></div><span class="ver">${VERSION}</span></div>`;
+const F = (k, label, o = {}) => {
+  const id = 'f-' + k.replace(/\./g, '-'), e = S.err[errKey(k)];
+  return `<div class="f"><label for="${id}">${label}${o.hint ? `<i id="${o.hintId || ''}">${o.hint}</i>` : ''}</label><input class="in${e ? ' err' : ''}${o.c ? ' ' + o.c : ''}" id="${id}" data-k="${k}" value="${esc(getPath(S, k))}" placeholder="${esc(o.ph || '')}" autocomplete="${o.ac || 'off'}" ${o.attr || ''}>${e ? `<div class="em">${esc(e)}</div>` : ''}</div>`;
+};
+const SEG = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button type="button" data-act="seg" data-k="${k}" data-v="${v}" class="${getPath(S, k) === v ? 'on' : ''}" aria-pressed="${getPath(S, k) === v}">${l}</button>`).join('')}</div>`;
+const BAR = (lbl, act, btn, icon) => `<div class="bar"><div class="bar-in"><div class="grow"><div class="lbl" id="bar-l">${lbl}</div><div class="bar-v" id="bar-v">—</div></div><button class="cta" data-act="${act}">${ic(icon)} ${btn}</button></div></div>`;
+const HIST = (lista) => lista.length
+  ? `<div class="hist">${lista.map((d) => `<button class="hi" data-act="hist" data-v="${esc(d.codigo)}" style="--acc:${PROY[d.proyecto].ui}"><span class="dot">${ic(d.tipo === 'proforma' ? 'file' : 'clock', 18)}</span><span class="grow"><b>${esc(d.titulo)}</b><span>${esc(d.subtitulo)}</span></span><em>${esc(d.fecha)}</em></button>`).join('')}</div>`
+  : `<p class="dim" style="margin:10px 0 0">Aún no generas documentos en este teléfono.</p>`;
+
+/* ================= PANTALLAS ================= */
+const V = {};
+
+V.home = () => {
+  const h = leerHist().slice(0, 5);
+  return `<div class="wrap">
+  <div class="hero"><span class="pill"><b></b>Gestión comercial · ${VERSION}</span><h1>VILLA RICA</h1><p>Elige el proyecto con el que vas a trabajar</p></div>
+  <div class="grid">
+    ${Object.keys(DATA).map((k) => {
+      const d = DATA[k], max = Math.max(d.interior.credito.conInicial.maxCuotas, d.esquina.credito.conInicial.maxCuotas);
+      return `<button class="w w2 pj" style="--pc:${PROY[k].ui}" data-act="proj" data-v="${k}">
+        <div class="row"><span class="dot">${ic(k === 'salinas' ? 'bld' : 'pin', 24)}</span><div class="grow"><div class="ttl">${d.nombre}</div><div class="dim">${PROY[k].sector}</div></div><span class="acc">${ic('chev', 24)}</span></div>
+        <div class="lbl" style="margin-top:18px">Contado desde</div>
+        <div class="big acc">$ ${d.interior.contado}<small> /m²</small></div>
+        <div class="pbar"><i style="width:${Math.round(max / 200 * 100)}%"></i></div>
+        <div class="dim" style="margin-top:8px">Crédito hasta ${max} cuotas</div>
+      </button>`;
+    }).join('')}
+    <div class="w full"><div class="row"><div class="lbl grow">Últimos documentos</div>${h.length ? '<button class="lnk" data-act="clearHist">Borrar</button>' : ''}</div>${HIST(h)}</div>
+  </div></div>`;
+};
+
+V.menu = () => {
+  const p = S.proyecto, d = DATA[p], h = leerHist().filter((x) => x.proyecto === p).slice(0, 4);
+  const filas = [];
+  ['interior', 'esquina'].forEach((u) => ['conInicial', 'sinInicial'].forEach((t) => {
+    const r = d[u].credito[t];
+    filas.push(`<div class="pr"><b>${u === 'interior' ? 'Interior' : 'Esquina'} · ${t === 'conInicial' ? 'con inicial' : 'sin inicial'}</b><strong>$ ${fmt(r.precio)}</strong><span>${t === 'conInicial' ? `Inicial mín. $ ${fmt0(r.minInicial)} · ` : ''}hasta ${r.maxCuotas} cuotas · precio por m²</span></div>`);
+  }));
+  return `<div class="wrap">${TOP('home', d.nombre, 'Cambiar proyecto')}
+  <div class="grid">
+    <button class="w w2" data-act="go" data-v="cot"><div class="row"><span class="dot">${ic('calc', 26)}</span><div class="grow"><div class="ttl">Cotizador</div><div class="dim">Proforma al contado o a crédito</div></div><span class="acc">${ic('chev', 24)}</span></div></button>
+    <button class="w w2" data-act="go" data-v="res"><div class="row"><span class="dot">${ic('clock', 26)}</span><div class="grow"><div class="ttl">Reservador</div><div class="dim">Constancia de reserva · S/ ${RESERVA_LOTE} por lote</div></div><span class="acc">${ic('chev', 24)}</span></div></button>
+    <div class="w"><div class="lbl">Interior contado</div><div class="big">$ ${d.interior.contado}<small> /m²</small></div></div>
+    <div class="w"><div class="lbl">Esquina contado</div><div class="big">$ ${d.esquina.contado}<small> /m²</small></div></div>
+    <div class="w"><div class="lbl">Reserva</div><div class="big acc">S/ ${RESERVA_LOTE}<small> /lote</small></div></div>
+    <div class="w"><div class="lbl">Vigencia</div><div class="big">${VIGENCIA_RESERVA}<small> días</small></div></div>
+    <div class="w full"><div class="lbl">Precios a crédito</div><div class="prices">${filas.join('')}</div></div>
+    <div class="w full"><div class="lbl">Últimos de este proyecto</div>${HIST(h)}</div>
+  </div></div>`;
+};
+
+V.cot = () => {
+  const c = S.cot, cred = c.modalidad === 'credito', ini = c.tipoCredito === 'con-inicial', L = limites();
+  const chips = L ? [...new Set([12, 24, 36, 60, 120, L.maxCuotas].filter((n) => n <= L.maxCuotas))] : [];
+  return `<div class="wrap">${TOP('menu', 'Cotizador', DATA[S.proyecto].nombre)}
+  <div class="form">
+    <section class="w"><h2><span class="dot">${ic('user', 18)}</span>Cliente</h2>
+      ${F('cot.cliente', 'Nombre completo', { ph: 'Nombre del cliente', ac: 'name' })}
+      ${F('cot.celular', 'Celular <i>opcional · para WhatsApp</i>', { ph: '987 654 321', ac: 'tel', attr: 'type="tel" inputmode="tel"' })}
+    </section>
+    <section class="w"><h2><span class="dot">${ic('pin', 18)}</span>Lote</h2>
+      <div class="f"><label>Ubicación</label>${SEG('cot.ubicacion', [['interior', 'Interior'], ['esquina', 'Esquina']])}</div>
+      <div class="g3" style="margin-top:12px">${F('cot.manzana', 'Manzana', { ph: 'A', c: 'c up', attr: 'autocapitalize="characters"' })}${F('cot.lote', 'Lote', { ph: '12', c: 'c' })}${F('cot.area', 'Área m²', { ph: '90', c: 'c', attr: 'inputmode="decimal"' })}</div>
+    </section>
+    <section class="w"><h2><span class="dot">${ic('usd', 18)}</span>Financiamiento</h2>
+      <div class="f"><label>Modalidad</label>${SEG('cot.modalidad', [['contado', 'Contado'], ['credito', 'Crédito']])}</div>
+      ${cred ? `<div class="f"><label>Tipo de crédito</label>${SEG('cot.tipoCredito', [['con-inicial', 'Con inicial'], ['sin-inicial', 'Sin inicial']])}</div>
+        ${ini ? F('cot.inicial', 'Inicial (US$)', { hint: `mín. $ ${fmt0(L.minInicial)}`, ph: String(L.minInicial), attr: 'inputmode="decimal"' }) : ''}
+        ${F('cot.cuotas', 'Número de cuotas', { hint: `máx. ${L.maxCuotas}`, attr: 'inputmode="numeric"' })}
+        <input type="range" id="rg" min="1" max="${L.maxCuotas}" step="1" value="${Math.min(+c.cuotas || 1, L.maxCuotas)}" aria-label="Número de cuotas">
+        <div class="chips">${chips.map((n) => `<button type="button" class="chip" data-act="chip" data-v="${n}">${n === L.maxCuotas ? `Máx ${n}` : n}</button>`).join('')}</div>`
+      : `<p class="note">${ic('check', 16)} Pago único al precio de contado.</p>`}
+    </section>
+    <section class="w"><div class="lbl">Resumen en vivo</div>
+      <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#3a3a3c" stroke-width="11" stroke-linecap="round" stroke-dasharray="235.6 314.2" transform="rotate(135 60 60)"/><circle id="g-fg" cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 314.2" transform="rotate(135 60 60)" style="transition:stroke-dasharray .3s"/></svg>
+        <div class="g-in"><div class="g-v" id="g-v">—</div><div class="g-l" id="g-l"></div></div></div>
+      <div class="g-sub" id="g-sub"></div>
+      <div class="sbar"><i id="sb-a" style="background:var(--ok);width:0"></i><i id="sb-b" style="background:var(--acc);width:0"></i></div>
+      <div class="leg" id="leg"></div>
+      <dl class="rows" id="rows"></dl>
+    </section>
+  </div></div>
+  ${BAR(cred ? 'Cuota mensual' : 'Total a pagar', 'genCot', 'Generar proforma', 'file')}`;
+};
+
+V.res = () => {
+  const r = S.res;
+  return `<div class="wrap">${TOP('menu', 'Reserva de lotes', DATA[S.proyecto].nombre)}
+  <div class="form">
+    <section class="w"><h2><span class="dot">${ic('user', 18)}</span>Datos del titular</h2>
+      <div class="g2">${F('res.nombre', 'Nombres', { ph: 'Nombres', ac: 'given-name' })}${F('res.apellido', 'Apellidos', { ph: 'Apellidos', ac: 'family-name' })}
+      ${F('res.dni', 'DNI', { hint: `${r.dni.length}/8`, hintId: 'dni-n', ph: '12345678', attr: 'inputmode="numeric"' })}${F('res.telefono', 'Celular', { ph: '987 654 321', ac: 'tel', attr: 'type="tel" inputmode="tel"' })}</div>
+    </section>
+    <section class="w"><h2><span class="dot">${ic('pin', 18)}</span>Lotes a reservar<button class="add" data-act="addLote">${ic('plus', 16)} Agregar</button></h2>
+      ${r.lotes.map((l, i) => `<div class="lt"><div class="lt-h">Lote ${i + 1}${r.lotes.length > 1 ? `<button class="del" data-act="delLote" data-v="${i}" aria-label="Quitar lote ${i + 1}">${ic('trash', 18)}</button>` : ''}</div>
+        <div class="g3">${F(`res.lotes.${i}.manzana`, 'Mz', { ph: 'A', c: 'c up', attr: 'autocapitalize="characters"' })}${F(`res.lotes.${i}.lote`, 'Lote', { ph: '12', c: 'c' })}${F(`res.lotes.${i}.area`, 'Área m²', { ph: '90', c: 'c', attr: 'inputmode="decimal"' })}</div></div>`).join('')}
+      <p class="note">${ic('shield', 16)} La constancia incluye las condiciones de la reserva y vence a los ${VIGENCIA_RESERVA} días calendario.</p>
+    </section>
+    <section class="w tot"><div class="lbl">Total a abonar</div><div class="big" id="t-big"></div><div class="dim" id="t-sub"></div>
+      <div class="pbar"><i style="width:100%;background:var(--ok)"></i></div><div class="dim" style="margin-top:8px">Vence el ${fechaPE(masDias(new Date(), VIGENCIA_RESERVA))}</div></section>
+  </div></div>
+  ${BAR('Total', 'genRes', 'Generar constancia', 'check')}`;
+};
+
+V.doc = () => {
+  const d = S.doc, pro = d.tipo === 'proforma';
+  return `<div class="wrap" style="padding-bottom:calc(120px + env(safe-area-inset-bottom))">${TOP('edit', pro ? 'Proforma' : 'Constancia de reserva', d.codigo)}
+    <div class="st wait" id="st"><i></i><span>Preparando PDF…</span></div>
+    <div class="viewer" id="viewer"><div class="scaler" id="scaler">${pro ? docProforma(d) : docReserva(d)}</div></div>
+  </div>
+  <div class="bar"><div class="dbar">
+    <button class="db wa" data-act="share">${ic('msg', 22)}WhatsApp</button>
+    <button class="db" data-act="pdf">${ic('dl', 20)}PDF</button>
+    <button class="db" data-act="edit">${ic('edit', 20)}Editar</button>
+    <button class="db" data-act="menu">${ic('home', 20)}Menú</button>
+  </div></div>`;
+};
+
+/* ================= DOCUMENTOS (A4) ================= */
+const D_HEAD = (d, etq, val, sub) => `<div class="d-head"><div class="d-brand"><div class="d-logo">VR</div><div><div class="d-k">Empresa Constructora</div><div class="d-name">VILLA RICA</div><div class="d-proj">${esc(DATA[d.proyecto].nombre)}</div><div class="d-ruc">RUC ${EMPRESA.ruc} · ${EMPRESA.direccion}</div></div></div>
+  <div class="d-box"><div><div class="d-k">${etq}</div><div class="d-code">${esc(val)}</div></div><div class="d-date">${esc(sub)}</div></div></div>`;
+const DATO = (l, v, st = '') => `<div style="${st}"><div class="d-l">${l}</div><div class="d-v">${esc(v)}</div></div>`;
+
+function docProforma(d) {
+  const f = d.form, cred = f.modalidad === 'credito', ini = cred && f.tipoCredito === 'con-inicial';
+  return `<div class="doc" style="--d:${PROY[d.proyecto].doc}">
+  ${D_HEAD(d, 'Proforma', d.codigo, `Emitida ${d.fecha}`)}
+  <div class="d-panel"><div class="d-h">Datos del cliente y lote</div><div class="d-g4">
+    ${DATO('Cliente', f.cliente.trim(), 'grid-column:span 3;text-transform:capitalize')}${DATO('Celular', f.celular || '—')}
+    ${DATO('Ubicación', f.ubicacion === 'interior' ? 'Interior' : 'Esquina')}${DATO('Manzana', f.manzana.trim().toUpperCase())}${DATO('Lote', f.lote.trim())}${DATO('Área', `${fmt0(num(f.area))} m²`)}
+  </div></div>
+  <div class="d-wt"><table class="d-t"><thead><tr><th>Concepto</th><th class="r">Monto (US$)</th></tr></thead><tbody>
+    <tr><td>Precio por m² (${cred ? `crédito ${ini ? 'con' : 'sin'} inicial` : 'contado'})</td><td class="r"><b>$ ${fmt(d.precioM2)}</b></td></tr>
+    <tr class="tt"><td>PRECIO TOTAL</td><td class="r" style="font-size:16px">$ ${fmt(d.precioTotal)}</td></tr>
+    ${ini ? `<tr class="neg"><td>Cuota inicial</td><td class="r"><b>− $ ${fmt(d.inicial)}</b></td></tr>` : ''}
+    ${cred ? `<tr><td><b>Saldo a financiar</b></td><td class="r"><b>$ ${fmt(d.saldoAFinanciar)}</b></td></tr>` : ''}
+  </tbody></table></div>
+  ${cred
+    ? `<div class="d-plan"><div><div class="d-l">Plazo</div><div class="p">${esc(d.tiempoTexto)}</div></div><div style="text-align:right"><div class="d-l">Cuota mensual</div><div class="q">$ ${fmt(d.valorCuota)}</div></div></div>`
+    : `<div class="d-cash"><b>PAGO AL CONTADO</b>Total a pagar: $ ${fmt(d.precioTotal)}</div>`}
+  <div class="d-foot"><div><b style="color:#1e293b">CONDICIONES</b><ul><li>Precios en dólares americanos.</li><li>Validez de la oferta: ${VALIDEZ_PROFORMA} días (hasta el ${esc(d.vence)}).</li></ul></div>
+    <div style="text-align:right;align-self:flex-end"><b style="color:#334155">${EMPRESA.razonSocial}</b><br>${esc(DATA[d.proyecto].nombre)}</div></div>
+  </div>`;
+}
+
+function docReserva(r) {
+  const pl = r.lotes.length > 1, monto = `S/ ${fmt(r.monto)}`;
+  return `<div class="doc" style="--d:${PROY[r.proyecto].doc}">
+  ${D_HEAD(r, 'Número de reserva', r.codigo, 'CONSTANCIA DE RESERVA')}
+  <div class="d-g2">
+    <div class="d-panel"><div class="d-h">Datos del titular</div>${DATO('Cliente', r.cliente.toUpperCase())}<div style="display:flex;gap:28px;margin-top:12px">${DATO('DNI', r.dni)}${DATO('Teléfono', r.telefono)}</div></div>
+    <div class="d-panel"><div class="d-h">Vigencia</div><div style="display:flex;justify-content:space-between"><span>Emisión</span><b>${esc(r.fechaEmision)}</b></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;color:#dc2626;border-top:1px solid #e2e8f0;margin-top:10px;padding-top:10px"><b style="font-size:12px">VENCIMIENTO</b><b style="font-size:18px">${esc(r.fechaVencimiento)}</b></div>
+      <div style="font-size:10px;color:#64748b;margin-top:6px">${VIGENCIA_RESERVA} días calendario desde la emisión</div></div>
+  </div>
+  <div class="d-wt"><table class="d-t dk"><thead><tr><th class="c">Ítem</th><th>Manzana</th><th class="c">Lote</th><th class="r">Área</th><th class="r">Valor</th></tr></thead><tbody>
+    ${r.lotes.map((l, i) => `<tr><td class="c">${i + 1}</td><td><b>${esc(l.manzana.toUpperCase())}</b></td><td class="c"><b>${esc(l.lote)}</b></td><td class="r">${esc(fmt0(num(l.area)))} m²</td><td class="r"><b>S/ ${fmt(RESERVA_LOTE)}</b></td></tr>`).join('')}
+    <tr class="tt"><td colspan="4" class="r" style="font-size:11px">TOTAL ABONADO</td><td class="r" style="font-size:16px">${monto}</td></tr>
+  </tbody></table><div class="d-son">Son: ${esc(r.montoLetras)}</div></div>
+  <div class="d-cl"><div class="d-h" style="color:#1e293b">Condiciones de la reserva</div>
+    <p>El presente abono de <b>${monto} (${esc(r.montoLetras)})</b> otorga a <b>EL CLIENTE</b> el derecho exclusivo de bloqueo comercial ${pl ? 'de los Lotes' : 'del Lote'} <b>${esc(r.lotesTexto)}</b> por un plazo perentorio e improrrogable de quince (15) días calendario, contados desde la fecha de emisión del presente documento, para suscribir el contrato definitivo y abonar la cuota inicial.</p>
+    <p>Vencido el plazo de 15 días calendario sin que se formalice la operación por desistimiento unilateral o cualquier causa imputable a <b>EL CLIENTE</b>, la reserva caducará automáticamente sin necesidad de aviso previo, quedando <b>${EMPRESA.razonSocial}</b> (RUC N° ${EMPRESA.ruc}) facultada para disponer libremente ${pl ? 'de los inmuebles' : 'del inmueble'} y retener de forma definitiva el 100% de los ${monto} abonados, monto que las partes pactan expresamente como gasto administrativo mínimo y penalidad compensatoria por la gestión operativa e inmovilización comercial ${pl ? 'de los lotes' : 'del lote'}. La devolución procederá únicamente si la compraventa no se concreta por causas atribuibles a la empresa.</p>
+  </div>
+  <div class="d-sig"><div><b>EL CLIENTE</b>${esc(r.cliente)}<br>DNI ${esc(r.dni)}</div><div><b>${EMPRESA.razonSocial}</b>RUC ${EMPRESA.ruc}</div></div>
+  </div>`;
+}
+
+/* ================= RENDER ================= */
+function render() {
+  document.documentElement.style.setProperty('--acc', S.proyecto ? PROY[S.proyecto].ui : '#30d158');
+  fitRO?.disconnect();
+  app.innerHTML = V[S.screen]();
+  if (lastScreen !== S.screen) { scrollTo(0, 0); lastScreen = S.screen; q('#toast')?.remove(); cerrarHoja(); }
+  if (S.screen === 'cot') live();
+  if (S.screen === 'res') liveRes();
+  if (S.screen === 'doc') montarDoc();
+}
+
+const txt = (s, t) => { const e = q(s); if (e) e.textContent = t; };
+
+function live() {
+  const c = S.cot, cred = c.modalidad === 'credito', L = limites();
+  const r = num(c.area) > 0 ? calcular(S.proyecto, c) : null;
+  const n = q('#f-cot-cuotas'), rg = q('#rg');
+  if (n && document.activeElement !== n) n.value = c.cuotas;
+  if (rg) rg.value = Math.min(+c.cuotas || 1, L ? L.maxCuotas : 1);
+  document.querySelectorAll('.chip').forEach((ch) => ch.classList.toggle('on', +ch.dataset.v === +c.cuotas));
+  const main = r ? (cred ? r.valorCuota : r.precioTotal) : null;
+  const gv = q('#g-v');
+  if (gv) { gv.textContent = main == null ? '—' : '$ ' + fmt(main); gv.style.fontSize = main != null && main >= 10000 ? '22px' : '28px'; }
+  txt('#g-l', cred ? 'Cuota mensual' : 'Total contado');
+  const p = cred ? (L ? Math.min(1, (+c.cuotas || 0) / L.maxCuotas) : 0) : (r ? 1 : 0);
+  q('#g-fg')?.setAttribute('stroke-dasharray', `${(235.6 * p).toFixed(1)} 314.2`);
+  txt('#g-sub', cred ? `${+c.cuotas || 0} de ${L.maxCuotas} cuotas máx.` : 'Pago único');
+  const a = r && r.precioTotal > 0 ? (cred ? Math.min(1, r.inicial / r.precioTotal) : 1) : 0;
+  const sa = q('#sb-a'), sb = q('#sb-b');
+  if (sa) { sa.style.width = r ? a * 100 + '%' : '0'; sb.style.width = r && cred ? (1 - a) * 100 + '%' : '0'; sa.style.display = a > 0 ? '' : 'none'; }
+  const leg = q('#leg');
+  if (leg) leg.innerHTML = !r ? '' : cred
+    ? `<span style="--c:var(--ok)">Inicial $ ${fmt(r.inicial)} (${Math.round(a * 100)}%)</span><span>Saldo $ ${fmt(r.saldoAFinanciar)}</span>`
+    : `<span style="--c:var(--ok)">Contado 100%</span>`;
+  const rows = q('#rows');
+  if (rows) rows.innerHTML = !r ? `<div><dt>Ingresa el área del lote para calcular.</dt></div>` : [
+    ['Precio por m²', '$ ' + fmt(r.precioM2)], ['Precio total', '$ ' + fmt(r.precioTotal)],
+    ...(cred && c.tipoCredito === 'con-inicial' ? [['Inicial', '− $ ' + fmt(r.inicial)]] : []),
+    ...(cred ? [['Saldo a financiar', '$ ' + fmt(r.saldoAFinanciar)], ['Plazo', r.tiempoTexto || '—']] : []),
+  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  txt('#bar-l', cred ? 'Cuota mensual' : 'Total a pagar');
+  txt('#bar-v', main == null ? '—' : '$ ' + fmt(main));
+}
+
+function liveRes() {
+  const n = S.res.lotes.length, t = n * RESERVA_LOTE;
+  txt('#t-big', `S/ ${fmt(t)}`);
+  txt('#t-sub', `${n} lote${n !== 1 ? 's' : ''} × S/ ${RESERVA_LOTE}`);
+  txt('#bar-l', `Total · ${n} lote${n !== 1 ? 's' : ''}`);
+  txt('#bar-v', `S/ ${fmt(t)}`);
+  txt('#dni-n', `${S.res.dni.length}/8`);
+}
+
+/* ================= VALIDACIÓN Y GENERACIÓN ================= */
+function validarCot() {
+  const e = {}, c = S.cot, area = num(c.area), L = limites();
+  if (!c.cliente.trim()) e.cliente = 'Escribe el nombre del cliente';
+  if (!c.manzana.trim()) e.manzana = 'Requerido';
+  if (!c.lote.trim()) e.lote = 'Requerido';
+  if (!(area > 0)) e.area = 'Área inválida';
+  if (c.celular && !waNumero(c.celular)) e.celular = 'Revisa el número (9 dígitos)';
+  if (L) {
+    const n = parseInt(c.cuotas, 10);
+    if (!(n > 0)) e.cuotas = 'Requerido';
+    else if (n > L.maxCuotas) e.cuotas = `Máximo ${L.maxCuotas} cuotas`;
+    if (c.tipoCredito === 'con-inicial') {
+      const i = num(c.inicial);
+      if (!c.inicial) e.inicial = 'Requerido';
+      else if (i < L.minInicial) e.inicial = `Mínimo $ ${fmt(L.minInicial)}`;
+      else if (area > 0 && i >= area * L.precio) e.inicial = 'La inicial no puede cubrir el precio total';
+    }
+  }
+  S.err = e; return !Object.keys(e).length;
+}
+
+function validarRes() {
+  const e = {}, r = S.res;
+  if (!r.nombre.trim()) e.nombre = 'Requerido';
+  if (!r.apellido.trim()) e.apellido = 'Requerido';
+  if (r.dni.length !== 8) e.dni = 'El DNI debe tener 8 dígitos';
+  if (r.telefono.replace(/\D/g, '').length < 9) e.telefono = 'Celular inválido';
+  r.lotes.forEach((l, i) => {
+    if (!l.manzana.trim()) e['manzana' + i] = 'Requerido';
+    if (!l.lote.trim()) e['lote' + i] = 'Requerido';
+    if (!(num(l.area) > 0)) e['area' + i] = 'Requerido';
+  });
+  S.err = e; return !Object.keys(e).length;
+}
+
+function fallo() {
+  render();
+  toast('Revisa los campos marcados en rojo', 'bad');
+  q('.in.err')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
+function generarCot() {
+  if (!validarCot()) return fallo();
+  const hoy = new Date(), f = clone(S.cot), c = calcular(S.proyecto, f);
+  S.doc = { tipo: 'proforma', proyecto: S.proyecto, codigo: `PF-${PROY[S.proyecto].letra}-${Date.now().toString().slice(-6)}`,
+    fecha: fechaPE(hoy), vence: fechaPE(masDias(hoy, VALIDEZ_PROFORMA)), form: f, ...c,
+    titulo: capitalizar(f.cliente), subtitulo: `Mz. ${f.manzana.trim().toUpperCase()} – Lt. ${f.lote.trim()} · ${f.modalidad === 'credito' ? `$ ${fmt(c.valorCuota)}/mes` : `$ ${fmt(c.precioTotal)} contado`}` };
+  agregarHist(S.doc); S.screen = 'doc'; render();
+}
+
+function generarRes() {
+  if (!validarRes()) return fallo();
+  const hoy = new Date(), f = clone(S.res), monto = f.lotes.length * RESERVA_LOTE;
+  const cliente = `${f.nombre.trim()} ${f.apellido.trim()}`;
+  S.doc = { tipo: 'reserva', proyecto: S.proyecto, codigo: `VR-${PROY[S.proyecto].letra}-${Date.now().toString().slice(-6)}`, form: f,
+    cliente, dni: f.dni, telefono: f.telefono, lotes: f.lotes, monto, montoLetras: montoEnLetras(monto), lotesTexto: textoLotes(f.lotes),
+    fechaEmision: fechaPE(hoy), fechaVencimiento: fechaPE(masDias(hoy, VIGENCIA_RESERVA)), fecha: fechaPE(hoy),
+    titulo: cliente, subtitulo: `Reserva · ${f.lotes.length} lote${f.lotes.length !== 1 ? 's' : ''} · S/ ${fmt(monto)}` };
+  agregarHist(S.doc); S.screen = 'doc'; render();
+}
+
+/* ================= DOCUMENTO: VISTA, PDF, WHATSAPP ================= */
+function montarDoc() {
+  const vw = q('#viewer'), sc = q('#scaler');
+  const fit = () => { const s = Math.min(1, vw.clientWidth / 794); sc.style.transform = `scale(${s})`; vw.style.height = sc.offsetHeight * s + 'px'; vw.style.maxWidth = 794 * Math.max(s, 1) + 'px'; vw.style.margin = '0 auto'; };
+  fit();
+  fitRO = new ResizeObserver(fit); fitRO.observe(vw);
+  prepararPDF();
+}
+
+const nombrePDF = (d) => {
+  const base = d.tipo === 'proforma' ? `Proforma_${slug(DATA[d.proyecto].nombre)}_Mz-${slug(d.form.manzana.toUpperCase())}_Lt-${slug(d.form.lote)}` : `Reserva_${d.codigo}`;
+  return `${base}_${slug(d.titulo)}.pdf`;
+};
+
+const libLista = () => new Promise((ok) => {
+  let t = 0; const ver = () => (window.html2pdf ? ok(true) : ++t > 100 ? ok(false) : setTimeout(ver, 200)); ver();
+});
+
+function estado(msg, tipo) {
+  const st = q('#st'); if (!st) return;
+  st.className = 'st ' + tipo; st.querySelector('span').textContent = msg;
+  st.onclick = tipo === 'bad' ? () => prepararPDF() : null;
+  st.style.cursor = tipo === 'bad' ? 'pointer' : '';
+}
+
+async function prepararPDF() {
+  const tok = ++pdf.tok; pdf.blob = null; pdf.name = nombrePDF(S.doc);
+  estado('Preparando PDF…', 'wait');
+  pdf.p = (async () => {
+    if (!(await libLista())) throw new Error('No cargó el generador de PDF');
+    try { await document.fonts?.ready; } catch {}
+    await new Promise((r) => setTimeout(r, 60));
+    const el = q('#scaler .doc');
+    return window.html2pdf().set({
+      margin: 0, filename: pdf.name, image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 794, scrollX: 0, scrollY: 0 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['avoid-all', 'css'] },
+    }).from(el).outputPdf('blob');
+  })();
+  try {
+    const b = await pdf.p; if (tok !== pdf.tok) return;
+    pdf.blob = b; estado('PDF listo para enviar', 'ok');
+  } catch (err) {
+    if (tok !== pdf.tok) return; console.error(err);
+    estado('No se pudo crear el PDF · toca para reintentar', 'bad');
+  }
+}
+
+async function obtenerPDF() {
+  if (pdf.blob) return pdf.blob;
+  try { return await pdf.p; } catch { return null; }
+}
+
+function resumen(d) {
+  const N = DATA[d.proyecto].nombre.toUpperCase();
+  if (d.tipo === 'proforma') {
+    const f = d.form, cred = f.modalidad === 'credito';
+    let t = `*PROFORMA ${N}*\nN° ${d.codigo}\nCliente: ${capitalizar(f.cliente)}\nLote: Mz. ${f.manzana.trim().toUpperCase()} – Lote ${f.lote.trim()} (${f.ubicacion === 'interior' ? 'Interior' : 'Esquina'})\nÁrea: ${fmt0(num(f.area))} m²\nPrecio total: $ ${fmt(d.precioTotal)}`;
+    if (cred) { if (f.tipoCredito === 'con-inicial') t += `\nInicial: $ ${fmt(d.inicial)}`; t += `\nCuota mensual: $ ${fmt(d.valorCuota)}\nPlazo: ${d.tiempoTexto}`; }
+    else t += '\nModalidad: Contado';
+    return t + `\nVálida hasta: ${d.vence}\n\n${EMPRESA.razonSocial}`;
+  }
+  return `*RESERVA ${N}*\nCódigo: ${d.codigo}\nCliente: ${d.cliente}\nLote(s): ${d.lotesTexto}\nTotal abonado: S/ ${fmt(d.monto)}\nVence: ${d.fechaVencimiento}\n\n${EMPRESA.razonSocial}`;
+}
+
+const telDoc = (d) => (d.tipo === 'proforma' ? d.form.celular : d.telefono) || '';
+const waLink = (d) => `https://wa.me/${waNumero(telDoc(d))}?text=${encodeURIComponent(resumen(d))}`;
+
+async function compartir() {
+  const blob = await obtenerPDF();
+  if (blob && navigator.canShare) {
+    const file = new File([blob], pdf.name, { type: 'application/pdf' });
+    let ok = false; try { ok = navigator.canShare({ files: [file] }); } catch {}
+    if (ok) {
+      try { await navigator.share({ files: [file], title: pdf.name, text: resumen(S.doc) }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+  }
+  abrirHoja(!!blob);
+}
+
+async function descargar() {
+  const blob = await obtenerPDF();
+  if (!blob) return toast('El PDF aún no está listo. Toca el aviso para reintentar.', 'bad');
+  if (window.claude?.use) {
+    const d = await dlNS;
+    if (!d) return toast('La descarga no está disponible en esta vista.', 'bad');
+    try { await d.save({ filename: pdf.name, data: blob }); toast('PDF guardado'); }
+    catch (e) { if (e?.code !== 'declined') toast('No se pudo guardar el PDF aquí.', 'bad'); }
+    return;
+  }
+  const u = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = u; a.download = pdf.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 5000);
+  toast('PDF descargado');
+}
+
+function abrirHoja(hayPdf) {
+  const d = S.doc, tel = waNumero(telDoc(d)), puedeDl = hayPdf && (!window.claude?.use || DL);
+  layer.insertAdjacentHTML('beforeend', `<div id="ov" data-act="cerrar"><div class="sheet" role="dialog" aria-label="Enviar por WhatsApp">
+    <h3>Enviar por WhatsApp</h3><p>${puedeDl ? '1) Descarga el PDF. 2) Abre WhatsApp y adjúntalo en el chat con el clip.' : 'Abre WhatsApp con el resumen del documento.'}</p>
+    ${puedeDl ? `<button class="opt" data-act="pdf"><span class="dot">${ic('dl', 20)}</span><div>Descargar PDF<span>${esc(pdf.name)}</span></div></button>` : ''}
+    <a class="opt g" href="${esc(waLink(d))}" target="_blank" rel="noopener" data-act="waOpen"><span class="dot">${ic('msg', 20)}</span><div>Abrir WhatsApp${tel ? `<span>Chat con +${tel}</span>` : '<span>Elige el contacto en WhatsApp</span>'}</div></a>
+    <button class="opt" data-act="copiar"><span class="dot">${ic('copy', 20)}</span><div>Copiar resumen<span>Para pegarlo donde quieras</span></div></button>
+    <button class="opt" data-act="cerrar" style="justify-content:center;background:none;color:var(--mut)">Cerrar</button>
+  </div></div>`);
+}
+const cerrarHoja = () => q('#ov')?.remove();
+
+async function copiar(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {
+    try { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch { return false; }
+  }
+}
+
+let toastT;
+function toast(msg, tipo = 'ok') {
+  q('#toast')?.remove(); clearTimeout(toastT);
+  layer.insertAdjacentHTML('beforeend', `<div id="toast" role="status"><div class="${tipo}">${esc(msg)}</div></div>`);
+  toastT = setTimeout(() => q('#toast')?.remove(), 3200);
+}
+
+const resetForms = () => { S.cot = COT0(); S.res = RES0(); S.err = {}; };
+
+/* ================= EVENTOS ================= */
+app.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.id === 'rg') { S.cot.cuotas = +t.value; if (S.err.cuotas) limpiarErr('cuotas', q('#f-cot-cuotas')); live(); return; }
+  const k = t.dataset.k; if (!k) return;
+  const leaf = k.split('.').pop(); let v = t.value;
+  if (leaf === 'dni') v = v.replace(/\D/g, '').slice(0, 8);
+  if (leaf === 'telefono' || leaf === 'celular') v = v.replace(/[^\d+ ]/g, '').slice(0, 15);
+  if (leaf === 'area' || leaf === 'inicial') v = v.replace(',', '.').replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1');
+  if (leaf === 'cuotas') v = v.replace(/\D/g, '').slice(0, 3);
+  if (v !== t.value) t.value = v;
+  setPath(S, k, v);
+  limpiarErr(errKey(k), t);
+  S.screen === 'cot' ? live() : liveRes();
+});
+
+function limpiarErr(ek, input) {
+  if (!S.err[ek]) return;
+  delete S.err[ek];
+  input?.classList.remove('err');
+  input?.parentElement.querySelector('.em')?.remove();
+}
+
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, v = b.dataset.v;
+  if (a === 'cerrar' && e.target.closest('.sheet') && b.id === 'ov') return;
+  switch (a) {
+    case 'proj': S.proyecto = v; S.screen = 'menu'; render(); break;
+    case 'home': S.proyecto = null; S.screen = 'home'; resetForms(); render(); break;
+    case 'menu': S.screen = 'menu'; S.doc = null; resetForms(); render(); break;
+    case 'go': S.screen = v; S.err = {}; render(); break;
+    case 'seg': {
+      setPath(S, b.dataset.k, v); delete S.err.inicial; delete S.err.cuotas;
+      const L = limites(); if (L && +S.cot.cuotas > L.maxCuotas) S.cot.cuotas = L.maxCuotas;
+      render(); break;
+    }
+    case 'chip': S.cot.cuotas = +v; limpiarErr('cuotas', q('#f-cot-cuotas')); live(); break;
+    case 'addLote': S.res.lotes.push({ manzana: '', lote: '', area: '' }); render(); q(`#f-res-lotes-${S.res.lotes.length - 1}-manzana`)?.focus(); break;
+    case 'delLote': S.res.lotes.splice(+v, 1); S.err = {}; render(); break;
+    case 'genCot': generarCot(); break;
+    case 'genRes': generarRes(); break;
+    case 'share': compartir(); break;
+    case 'pdf': descargar(); break;
+    case 'waOpen': setTimeout(cerrarHoja, 300); break;
+    case 'copiar': { const ok = await copiar(resumen(S.doc)); cerrarHoja(); toast(ok ? 'Resumen copiado' : 'No se pudo copiar', ok ? 'ok' : 'bad'); break; }
+    case 'cerrar': cerrarHoja(); break;
+    case 'edit':
+      if (S.doc.tipo === 'proforma') { S.cot = clone(S.doc.form); S.screen = 'cot'; } else { S.res = clone(S.doc.form); S.screen = 'res'; }
+      S.err = {}; render(); break;
+    case 'hist': {
+      const d = leerHist().find((x) => x.codigo === v); if (!d) break;
+      S.proyecto = d.proyecto; S.doc = d; S.screen = 'doc'; render(); break;
+    }
+    case 'clearHist': guardarHist([]); render(); toast('Historial borrado'); break;
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') cerrarHoja();
+  if (e.key === 'Enter' && e.target.matches?.('.in')) { e.target.blur(); }
+});
+
+render();
+}
+</script>
+</body>
+</html>
